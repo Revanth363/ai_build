@@ -72,3 +72,17 @@ Order API, an async dispatch worker driven by a queue (never inside the HTTP req
    ```bash
    python scripts/simulator.py
    ```
+
+---
+
+## How to Start the Server
+
+```bash
+python -m venv .venv
+source .venv/bin/activate        # Windows: .\.venv\Scripts\activate
+pip install -r requirements.txt
+cp .env.example .env             # Fill in DATABASE_URL, REDIS_URL, JWT_SECRET
+uvicorn app.main:app --host 0.0.0.0 --port 8000
+```
+
+Once running, open **`http://localhost:8000/docs`** for Swagger UI or **`http://localhost:8000/metrics`** for Prometheus metrics.
